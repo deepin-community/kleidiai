@@ -1,15 +1,26 @@
-Source: template-repository
-Section: unknown
+Source: kleidiai
+Section: utils
 Priority: optional
-Maintainer: Tsic404 <liuheng@deepin.org>
-Build-Depends: debhelper (>= 11)
-Standards-Version: 4.1.3
-Homepage: https://github.com/deepin-community/template-repository
-#Vcs-Browser: https://salsa.debian.org/debian/deepin-community-template-repository
-#Vcs-Git: https://salsa.debian.org/debian/deepin-community-template-repository.git
+Standards-Version: 4.7.3
+Maintainer: Debian Deep Learning Team <debian-ai@lists.debian.org>
+Uploaders: Shengqi Chen <harry@debian.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ ninja-build,
+ libgtest-dev <!nocheck>,
+Homepage: https://gitlab.arm.com/kleidi/kleidiai
+Vcs-Git: https://salsa.debian.org/deeplearning-team/kleidiai.git
+Vcs-Browser: https://salsa.debian.org/deeplearning-team/kleidiai
 
-Package: template-repository
-Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: <insert up to 60 chars description>
- <insert long description, indented with spaces>
+Package: libkleidiai-dev
+Section: libdevel
+Architecture: arm64
+Multi-Arch: same
+Depends: ${misc:Depends}
+Description: Optimized micro-kernel library for AI workloads for Arm CPUs (development files)
+ KleidiAI is an open-source library that provides optimized
+ performance-critical routines, also known as micro-kernels,
+ for artificial intelligence (AI) workloads tailored for Arm CPUs.
+ .
+ This package contains the development files of libkleidiai.

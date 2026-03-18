@@ -1,0 +1,28 @@
+Description: CMake fixups: install targets, use system gtest
+Author: Shengqi Chen <harry@debian.org>
+Forwarded: not-needed
+Last-Update: 2025-02-25 
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -389,6 +389,8 @@
+ add_library(${PROJECT_NAME}::kleidiai ALIAS kleidiai)
+ 
+ target_sources(kleidiai PRIVATE ${KLEIDIAI_FILES_SCALAR})
++install(TARGETS kleidiai ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
++install(DIRECTORY kai/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/kai FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
+ 
+ # Selectively enable architecture features.
+ if(NOT MSVC)
+@@ -472,9 +474,8 @@
+ set_target_properties(kleidiai PROPERTIES INTERPROCEDURAL_OPTIMIZATION OFF)
+ 
+ if(KLEIDIAI_BUILD_TESTS)
+-    include(FetchGTest)
++    find_package(GTest REQUIRED)
+     enable_testing()
+-    include(GoogleTest)
+ 
+     add_library(kleidiai_test_framework
+         test/common/bfloat16.cpp

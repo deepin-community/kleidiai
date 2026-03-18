@@ -1,5 +1,43 @@
-template-repository (1.0-1) unstable; urgency=medium
+kleidiai (1.19.0+ds-1) unstable; urgency=medium
 
-  * Initial release
+  * New upstream version 1.19.0+ds.
+  * d/rules: disable tests with unsupported ISAs (SVE/SME).
+  * d/control: bump std-ver to 4.7.3 (no changes).
 
- -- Tsic404 <liuheng@deepin.org>  Sat, 28 Jan 2023 13:46:49 +0800
+ -- Shengqi Chen <harry@debian.org>  Mon, 29 Dec 2025 17:10:17 +0800
+
+kleidiai (1.15.1+ds-1) unstable; urgency=medium
+
+  * d/watch: switch to version 5.
+  * New upstream version 1.15.1+ds.
+  * d/patches: refresh existing patches.
+
+ -- Shengqi Chen <harry@debian.org>  Sat, 25 Oct 2025 19:31:52 +0800
+
+kleidiai (1.8.0+ds-1) unstable; urgency=medium
+
+  * New upstream version 1.8.0+ds.
+  * d/patches: refresh existing patches.
+
+ -- Shengqi Chen <harry@debian.org>  Fri, 02 May 2025 16:35:03 +0800
+
+kleidiai (1.6.0+ds-3) unstable; urgency=medium
+
+  * d/control: set maintainer to deep learning team.
+  * d/patches: update cmake patch to disable LTO.
+  * d/rules: explicitly disable LTO.
+
+ -- Shengqi Chen <harry@debian.org>  Fri, 25 Apr 2025 14:47:41 +0800
+
+kleidiai (1.6.0+ds-2) unstable; urgency=medium
+
+  * Source-only upload to allow migration. 
+
+ -- Shengqi Chen <harry@debian.org>  Sun, 13 Apr 2025 09:59:52 +0800
+
+kleidiai (1.6.0+ds-1) unstable; urgency=medium
+
+  * Initial packaging for kleidiai (closes: #1081414).
+
+ -- Shengqi Chen <harry@debian.org>  Sat, 12 Apr 2025 20:55:57 +0800
+
